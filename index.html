@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKYZENHUB // MANGA EDITION — Konversi Link To Video</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,700;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --paper: #fcfbf7;
+      --paper-alt: #f2efe6;
+    }
+
+    body {
+      font-family: 'Comic Neue', 'Space Mono', cursive, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      background-image:
+        radial-gradient(rgba(10, 10, 10, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    .font-manga-title {
+      font-family: 'Bangers', Impact, sans-serif;
+      letter-spacing: 0.06em;
+    }
+
+    .font-manga-mono {
+      font-family: 'Space Mono', monospace;
+    }
+
+    .manga-panel {
+      background-color: #ffffff;
+      border: 3.5px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      position: relative;
+    }
+
+    .screentone-bg {
+      background-color: #f4f2eb;
+      background-image: radial-gradient(var(--ink) 1.35px, transparent 1.35px);
+      background-size: 7px 7px;
+    }
+
+    .screentone-dark {
+      background-color: #141414;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.25px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+
+    .speedlines-box {
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 10px,
+          rgba(10, 10, 10, 0.05) 10px,
+          rgba(10, 10, 10, 0.05) 12px
+        ),
+        #ffffff;
+    }
+
+    .manga-btn {
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      font-family: 'Bangers', sans-serif;
+      letter-spacing: 0.07em;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .manga-btn:hover:not(:disabled) {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .manga-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .manga-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .manga-input {
+      border: 3px solid var(--ink);
+      background-color: #ffffff;
+      box-shadow: inset 3px 3px 0px rgba(10, 10, 10, 0.08);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .manga-input:focus {
+      outline: none;
+      background-color: #fffef5;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 28px;
+      border-width: 14px 12px 0 0;
+      border-style: solid;
+      border-color: var(--ink) transparent transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 30px;
+      z-index: 1;
+      border-width: 10px 8px 0 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .sfx-text {
+      font-family: 'Bangers', sans-serif;
+      text-shadow: 2px 2px 0px #ffffff, -1px -1px 0px #ffffff, 1px -1px 0px #ffffff, -1px 1px 0px #ffffff, 3px 3px 0px var(--ink);
+      letter-spacing: 0.08em;
+    }
+
+    .bot-guard-box {
+      border: 3px solid var(--ink);
+      background-color: #faf8f2;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .bot-checkbox {
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .bot-checkbox.verified {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
+    @keyframes manga-shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+      50% { transform: translate(2px, -1px) rotate(0.5deg); }
+      75% { transform: translate(-1px, -1px) rotate(0deg); }
+    }
+    .animate-manga-pulse {
+      animation: manga-shake 0.45s ease-in-out infinite;
+    }
+
+    @keyframes spin-ink {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-ink {
+      animation: spin-ink 0.7s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-black selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Header / Top Manga Strip -->
+  <header class="sticky top-0 z-30 border-b-4 border-black bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-black text-white border-2 border-black flex items-center justify-center shadow-[3px_3px_0px_#888]">
+          <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-manga-title text-2xl sm:text-3xl tracking-wider text-black">SKYZENHUB</span>
+          <span class="hidden sm:inline-block font-manga-mono text-[11px] font-bold px-2 py-0.5 bg-black text-white uppercase tracking-widest">
+            TIKTOK · YOUTUBE · IG
+          </span>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-nav-downloader" type="button" class="manga-btn px-3.5 py-1 bg-black text-white text-base sm:text-lg">
+          PENGUNDUH
+        </button>
+        <button id="btn-nav-history" type="button" class="manga-btn px-3.5 py-1 bg-white text-black text-base sm:text-lg flex items-center gap-2">
+          <span>ARSIP</span>
+          <span id="history-badge" class="font-manga-mono text-xs px-1.5 py-0.5 bg-black text-white font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- VIEW: DOWNLOADER -->
+    <section id="view-downloader" class="space-y-8">
+
+      <!-- Manga Title Banner / Chapter Cover -->
+      <div class="manga-panel speedlines-box p-6 sm:p-8 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3 mb-4">
+          <span class="font-manga-mono text-xs font-bold uppercase tracking-widest bg-black text-white px-2.5 py-0.5">
+            TIKTOK · YOUTUBE · IG
+          </span>
+          <span class="font-manga-mono text-xs font-bold uppercase text-black">
+            ★ INSTAN · NO WATERMARK ★
+          </span>
+        </div>
+
+        <div class="relative">
+          <span class="sfx-text text-xl sm:text-2xl text-black block mb-1 -rotate-2">
+            ズバッ!! (ZUBAA!!)
+          </span>
+          <h1 class="font-manga-title text-4xl sm:text-6xl text-black leading-none uppercase">
+            KONVERSI LINK TO VIDEO
+          </h1>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 bg-black text-white font-manga-mono text-xs font-bold uppercase">TIKTOK</span>
+            <span class="px-2.5 py-0.5 bg-black text-white font-manga-mono text-xs font-bold uppercase">YOUTUBE</span>
+            <span class="px-2.5 py-0.5 bg-black text-white font-manga-mono text-xs font-bold uppercase">IG</span>
+            <span class="text-sm font-bold text-neutral-800">— Tempel tautan video langsung di bawah untuk pratinjau & unduh penuh.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- URL Input Comic Panel -->
+      <div class="manga-panel p-5 sm:p-6 max-w-3xl mx-auto space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="font-manga-title text-xl tracking-wide uppercase">PANEL 01 // TAUTAN TIKTOK · YOUTUBE · IG</span>
+          <div id="detected-platform-pill" class="hidden items-center gap-1.5 px-3 py-0.5 border-2 border-black bg-black text-white font-manga-mono text-xs font-bold uppercase">
+            <span class="w-2 h-2 bg-white inline-block"></span>
+            <span id="detected-platform-text"></span>
+          </div>
+        </div>
+
+        <form id="url-form" class="space-y-4">
+          <!-- Honeypot tersembunyi untuk menjebak bot otomatis -->
+          <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+            <label for="website_url">Jangan isi kolom ini</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-black">
+                <i data-lucide="link-2" class="w-5 h-5 stroke-[2.5]"></i>
+              </div>
+              <input
+                id="video-url-input"
+                type="url"
+                placeholder="Tempel tautan TikTok, YouTube, atau IG di sini..."
+                autocomplete="off"
+                class="manga-input w-full pl-11 pr-24 py-3.5 text-xs sm:text-sm text-black placeholder:text-neutral-500"
+              />
+              <div class="absolute inset-y-0 right-2 flex items-center gap-1.5">
+                <button id="btn-clear-url" type="button" title="Hapus link" class="hidden p-1 border-2 border-black bg-white hover:bg-black hover:text-white text-black transition">
+                  <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+                </button>
+                <button id="btn-paste-url" type="button" class="px-2.5 py-1 border-2 border-black bg-neutral-100 hover:bg-black hover:text-white font-manga-mono text-xs font-bold uppercase transition">
+                  TEMPEL
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="btn-analyze"
+              type="submit"
+              class="manga-btn px-6 py-3 bg-black text-white hover:bg-neutral-800 text-xl sm:text-2xl flex items-center justify-center gap-2 shrink-0"
+            >
+              <i data-lucide="search" class="w-5 h-5 stroke-[2.5]"></i>
+              <span>EKSTRAK!</span>
+            </button>
+          </div>
+
+          <!-- Keamanan Anti-Bot: "Saya bukan bot" (Client-side Instant Shield) -->
+          <div class="bot-guard-box p-3.5 flex items-center justify-between gap-4">
+            <button
+              id="btn-bot-verify"
+              type="button"
+              role="checkbox"
+              aria-checked="false"
+              class="flex items-center gap-3 text-left group focus:outline-none"
+            >
+              <span id="bot-checkbox-icon" class="bot-checkbox shrink-0">
+                <i id="bot-check-svg" data-lucide="check" class="hidden w-4 h-4 stroke-[3.5]"></i>
+                <span id="bot-spinner" class="hidden w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin-ink"></span>
+              </span>
+              <div>
+                <span id="bot-label-text" class="font-bold text-sm sm:text-base text-black block leading-tight">
+                  Saya bukan bot
+                </span>
+                <span id="bot-sub-text" class="font-manga-mono text-[11px] text-neutral-600 block">
+                  Centang untuk membuka akses ekstraksi & unduhan
+                </span>
+              </div>
+            </button>
+
+            <div class="flex items-center gap-1.5 border-l-2 border-black pl-3 shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5 text-black stroke-[2.5]"></i>
+              <div class="font-manga-mono text-[10px] leading-tight font-bold uppercase text-black">
+                <div>ANTI-BOT</div>
+                <div>SHIELD</div>
+              </div>
+            </div>
+          </div>
+          <!-- Konfigurasi URL Server API (untuk YouTube & IG) -->
+          <div class="border-2 border-black bg-neutral-50 p-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="server-api-input" class="font-manga-mono text-[11px] font-bold uppercase text-black flex items-center gap-1.5">
+                <i data-lucide="server" class="w-3.5 h-3.5"></i>
+                <span>ALAMAT SERVER API (UNTUK YOUTUBE & IG):</span>
+              </label>
+              <span id="server-status-badge" class="font-manga-mono text-[10px] font-bold px-1.5 py-0.5 bg-black text-white">SIAP</span>
+            </div>
+            <div class="flex gap-2">
+              <input
+                id="server-api-input"
+                type="url"
+                placeholder="https://nama-server-kamu.onrender.com"
+                class="manga-input flex-1 px-3 py-1.5 text-xs text-black"
+              />
+              <button
+                id="btn-save-server"
+                type="button"
+                class="px-3 py-1.5 border-2 border-black bg-black text-white font-manga-mono text-xs font-bold uppercase hover:bg-neutral-800 transition"
+              >
+                SIMPAN
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Inline Error Speech Bubble -->
+        <div id="url-error" class="hidden speech-bubble p-3.5 bg-white text-black flex items-start gap-2.5 mt-2">
+          <span class="font-manga-title text-lg bg-black text-white px-2 py-0.5 shrink-0">PERINGATAN!</span>
+          <span id="url-error-text" class="text-xs sm:text-sm font-bold pt-0.5"></span>
+        </div>
+      </div>
+
+      <!-- Loading Panel (SFX Suspense) -->
+      <div id="loading-card" class="hidden max-w-3xl mx-auto manga-panel screentone-bg p-8 text-center space-y-3">
+        <div class="inline-block bg-white border-3 border-black px-6 py-4 shadow-[5px_5px_0px_#0a0a0a] animate-manga-pulse">
+          <p class="font-manga-title text-3xl sm:text-4xl text-black tracking-widest">ゴゴゴゴ... MEMINDAI TAUTAN...</p>
+          <p id="loading-sub-text" class="font-manga-mono text-xs font-bold uppercase mt-1">MENGHUBUNGI NODE STREAM VIDEO...</p>
+        </div>
+      </div>
+
+      <!-- Video Result Comic Panel + Video Preview Player -->
+      <div id="result-card" class="hidden max-w-3xl mx-auto manga-panel bg-white overflow-hidden">
+        <div class="bg-black text-white px-5 py-2 flex items-center justify-between border-b-3 border-black">
+          <span class="font-manga-title text-xl tracking-wider">PANEL 02 // PRATINJAU VIDEO & UNDUH</span>
+          <span class="sfx-text text-sm text-black bg-white px-2 py-0.5 rotate-1">ドン!! (DON!!)</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Video Preview Player Container -->
+          <div class="border-3 border-black bg-black relative overflow-hidden">
+            <div class="bg-neutral-900 text-white px-3 py-1.5 border-b-2 border-white/20 flex items-center justify-between">
+              <span class="font-manga-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <span class="w-2 h-2 bg-white inline-block"></span>
+                <span>VIDEO PREVIEW PLAYER</span>
+              </span>
+              <span id="result-quality-tag" class="font-manga-mono text-xs font-bold bg-white text-black px-2 py-0.5">HD STREAM</span>
+            </div>
+
+            <!-- HTML5 Video Player -->
+            <video
+              id="result-video-player"
+              controls
+              playsinline
+              preload="metadata"
+              class="hidden w-full max-h-[420px] bg-black mx-auto"
+            ></video>
+
+            <!-- Fallback Thumbnail / Audio Preview -->
+            <div id="result-thumb-fallback" class="w-full h-56 screentone-dark relative flex items-center justify-center text-white overflow-hidden">
+              <img id="result-thumb-img" src="" alt="Thumbnail Video" class="hidden absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="relative z-10 text-center p-4 bg-black/85 border-2 border-white max-w-xs">
+                <p class="font-manga-title text-xl tracking-wider">STREAM SIAP DIUNDUH</p>
+                <p class="font-manga-mono text-[11px] text-neutral-300 mt-1">Klik tombol unduh di bawah untuk menyimpan berkas penuh ke perangkat Anda.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metadata & Format Picker -->
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="result-platform-badge" class="px-2.5 py-0.5 border-2 border-black bg-black text-white font-manga-mono text-xs font-bold uppercase"></span>
+                <span id="result-author" class="font-manga-mono text-xs font-bold text-neutral-700 truncate"></span>
+              </div>
+              <h2 id="result-title" class="text-lg sm:text-xl font-bold text-black leading-snug"></h2>
+              <p id="result-source-url" class="font-manga-mono text-[11px] text-neutral-500 truncate"></p>
+            </div>
+
+            <!-- Format Options -->
+            <div class="space-y-2">
+              <label class="block font-manga-mono text-xs font-bold text-black uppercase tracking-wider border-b-2 border-black pb-1">
+                PILIH RESOLUSI & FORMAT UNDUHAN:
+              </label>
+              <div id="format-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Download Action & Progress -->
+            <div class="pt-1 space-y-3">
+              <button
+                id="btn-start-download"
+                type="button"
+                class="manga-btn w-full py-3.5 px-5 bg-black text-white hover:bg-neutral-800 text-2xl flex items-center justify-center gap-2.5 text-center"
+              >
+                <i data-lucide="download" class="w-5 h-5 stroke-[2.5]"></i>
+                <span id="btn-download-label">UNDUH SEKARANG!</span>
+              </button>
+
+              <div id="download-progress-wrap" class="hidden space-y-1.5 border-2 border-black p-3 screentone-bg">
+                <div class="flex items-center justify-between font-manga-mono text-xs font-bold text-black">
+                  <span id="download-status-text">MENGALIHKAN KE STREAM UNDUHAN...</span>
+                  <span id="download-percent">100%</span>
+                </div>
+                <div class="w-full h-4 border-2 border-black bg-white overflow-hidden">
+                  <div id="download-progress-bar" class="h-full bg-black transition-all duration-200" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW: HISTORY -->
+    <section id="view-history" class="hidden max-w-3xl mx-auto space-y-6">
+      <div class="manga-panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="font-manga-mono text-xs font-bold bg-black text-white px-2 py-0.5">ARSIP</span>
+          <h2 class="font-manga-title text-3xl text-black mt-1">RIWAYAT UNDUHAN</h2>
+          <p class="text-xs font-bold text-neutral-700">Catatan seluruh video yang telah diproses di browser ini.</p>
+        </div>
+        <button id="btn-clear-history" type="button" class="manga-btn px-4 py-2 bg-white hover:bg-black hover:text-white text-black text-lg self-start sm:self-auto flex items-center gap-1.5">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>HAPUS SEMUA</span>
+        </button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" data-filter="all" class="filter-btn manga-btn px-4 py-1 text-lg bg-black text-white">SEMUA</button>
+        <button type="button" data-filter="tiktok" class="filter-btn manga-btn px-4 py-1 text-lg bg-white text-black">TIKTOK</button>
+        <button type="button" data-filter="youtube" class="filter-btn manga-btn px-4 py-1 text-lg bg-white text-black">YOUTUBE</button>
+        <button type="button" data-filter="instagram" class="filter-btn manga-btn px-4 py-1 text-lg bg-white text-black">IG</button>
+      </div>
+
+      <div id="history-list" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'skyzenhub_history_v1';
+      const pageLoadTime = Date.now();
+
+      // Daftar node API Cobalt publik & TikWM fallback (100% tanpa server Python sendiri)
+      const COBALT_NODES = [
+        'https://api.cobalt.tools/',
+        'https://cobalt-api.kwiatekmiki.com/',
+        'https://cobalt-backend.canine.tools/',
+        'https://api.qwkuns.me/'
+      ];
+
+      const PLATFORM_CONFIG = {
+        tiktok: {
+          name: 'TikTok',
+          formats: [
+            { id: 'tt-no-wm', label: 'MP4 Tanpa Watermark', quality: '1080p HD', size: 'HD', ext: 'mp4', mode: 'auto', vQuality: '1080' },
+            { id: 'tt-sd', label: 'MP4 Hemat Kuota', quality: '720p', size: 'SD', ext: 'mp4', mode: 'auto', vQuality: '720' },
+            { id: 'tt-mp3', label: 'Audio Saja', quality: 'MP3 192kbps', size: 'AUDIO', ext: 'mp3', mode: 'audio', vQuality: '720' }
+          ]
+        },
+        youtube: {
+          name: 'YouTube',
+          formats: [
+            { id: 'yt-1080', label: 'Video Full HD', quality: 'MP4 1080p', size: '1080P', ext: 'mp4', mode: 'auto', vQuality: '1080' },
+            { id: 'yt-720', label: 'Video HD', quality: 'MP4 720p', size: '720P', ext: 'mp4', mode: 'auto', vQuality: '720' },
+            { id: 'yt-360', label: 'Hemat Kuota', quality: 'MP4 360p', size: '360P', ext: 'mp4', mode: 'auto', vQuality: '360' },
+            { id: 'yt-mp3', label: 'Audio Saja', quality: 'MP3 192kbps', size: 'AUDIO', ext: 'mp3', mode: 'audio', vQuality: '720' }
+          ]
+        },
+        instagram: {
+          name: 'IG',
+          formats: [
+            { id: 'ig-hd', label: 'Reels / Video HD', quality: 'MP4 1080p', size: 'HD', ext: 'mp4', mode: 'auto', vQuality: '1080' },
+            { id: 'ig-sd', label: 'Reels Standar', quality: 'MP4 720p', size: 'SD', ext: 'mp4', mode: 'auto', vQuality: '720' },
+            { id: 'ig-mp3', label: 'Audio Reels', quality: 'MP3 192kbps', size: 'AUDIO', ext: 'mp3', mode: 'audio', vQuality: '720' }
+          ]
+        }
+      };
+
+      const state = {
+        activeView: 'downloader',
+        currentVideo: null,
+        selectedFormatId: null,
+        isHumanVerified: false,
+        humanSignature: null,
+        isVerifyingBot: false,
+        lastSubmitAt: 0,
+        historyFilter: 'all',
+        history: loadHistory()
+      };
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+        } catch (e) {}
+      }
+
+      function detectPlatform(url) {
+        if (!url) return null;
+        const lower = url.toLowerCase();
+        if (/^(https?:\/\/)?(www\.|vt\.|vm\.|m\.)?tiktok\.com\//.test(lower)) return 'tiktok';
+        if (/^(https?:\/\/)?(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//.test(lower)) return 'youtube';
+        if (/^(https?:\/\/)?(www\.)?(instagram\.com|instagr\.am)\//.test(lower)) return 'instagram';
+        return null;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const prefix = type === 'error' ? 'GAGAL!' : type === 'success' ? 'SUKSES!' : 'INFO:';
+        toast.className = 'pointer-events-auto border-3 border-black bg-white text-black shadow-[5px_5px_0px_#0a0a0a] px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all';
+        toast.innerHTML = `<span class="font-manga-title text-base bg-black text-white px-2 py-0.5 shrink-0">${prefix}</span><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 250);
+        }, 3400);
+      }
+
+      // DOM Elements
+      const viewDownloader = document.getElementById('view-downloader');
+      const viewHistory = document.getElementById('view-history');
+      const btnNavDownloader = document.getElementById('btn-nav-downloader');
+      const btnNavHistory = document.getElementById('btn-nav-history');
+      const historyBadge = document.getElementById('history-badge');
+
+      const urlInput = document.getElementById('video-url-input');
+      const honeypotInput = document.getElementById('website_url');
+      const btnClearUrl = document.getElementById('btn-clear-url');
+      const btnPasteUrl = document.getElementById('btn-paste-url');
+      const urlForm = document.getElementById('url-form');
+      const urlError = document.getElementById('url-error');
+      const urlErrorText = document.getElementById('url-error-text');
+      const detectedPill = document.getElementById('detected-platform-pill');
+      const detectedText = document.getElementById('detected-platform-text');
+
+      // Bot Guard Elements
+      const btnBotVerify = document.getElementById('btn-bot-verify');
+      const botCheckboxIcon = document.getElementById('bot-checkbox-icon');
+      const botCheckSvg = document.getElementById('bot-check-svg');
+      const botSpinner = document.getElementById('bot-spinner');
+      const botLabelText = document.getElementById('bot-label-text');
+      const botSubText = document.getElementById('bot-sub-text');
+
+      const loadingCard = document.getElementById('loading-card');
+      const loadingSubText = document.getElementById('loading-sub-text');
+      const resultCard = document.getElementById('result-card');
+      const resultVideoPlayer = document.getElementById('result-video-player');
+      const resultThumbFallback = document.getElementById('result-thumb-fallback');
+      const resultThumbImg = document.getElementById('result-thumb-img');
+      const resultQualityTag = document.getElementById('result-quality-tag');
+      const resultPlatformBadge = document.getElementById('result-platform-badge');
+      const resultAuthor = document.getElementById('result-author');
+      const resultTitle = document.getElementById('result-title');
+      const resultSourceUrl = document.getElementById('result-source-url');
+      const formatOptionsEl = document.getElementById('format-options');
+      const btnStartDownload = document.getElementById('btn-start-download');
+      const btnDownloadLabel = document.getElementById('btn-download-label');
+      const downloadProgressWrap = document.getElementById('download-progress-wrap');
+      const downloadStatusText = document.getElementById('download-status-text');
+
+      const historyList = document.getElementById('history-list');
+      const btnClearHistory = document.getElementById('btn-clear-history');
+
+      function switchView(view) {
+        state.activeView = view;
+        viewDownloader.classList.toggle('hidden', view !== 'downloader');
+        viewHistory.classList.toggle('hidden', view !== 'history');
+
+        const activeCls = 'manga-btn px-3.5 py-1 bg-black text-white text-base sm:text-lg';
+        const idleCls = 'manga-btn px-3.5 py-1 bg-white text-black text-base sm:text-lg';
+
+        btnNavDownloader.className = view === 'downloader' ? activeCls : idleCls;
+        btnNavHistory.className = (view === 'history' ? activeCls : idleCls) + ' flex items-center gap-2';
+
+        if (view === 'history') renderHistory();
+      }
+
+      function setBotVerifiedUI(verified) {
+        btnBotVerify.setAttribute('aria-checked', verified ? 'true' : 'false');
+        botSpinner.classList.add('hidden');
+        if (verified) {
+          botCheckboxIcon.classList.add('verified');
+          botCheckSvg.classList.remove('hidden');
+          botLabelText.textContent = 'Terverifikasi: Anda bukan bot';
+          botSubText.textContent = 'Keamanan aktif · Siap mengekstrak & mengunduh';
+        } else {
+          botCheckboxIcon.classList.remove('verified');
+          botCheckSvg.classList.add('hidden');
+          botLabelText.textContent = 'Saya bukan bot';
+          botSubText.textContent = 'Centang untuk membuka akses ekstraksi & unduhan';
+        }
+      }
+
+      // Verifikasi Anti-Bot instan langsung di browser (tanpa backend Python)
+      function handleBotVerification(evt) {
+        if (state.isHumanVerified || state.isVerifyingBot) return;
+
+        // 1. Cek Honeypot
+        if (honeypotInput.value.trim() !== '') {
+          urlErrorText.textContent = 'Deteksi aktivitas otomatis (bot). Akses diblokir.';
+          urlError.classList.remove('hidden');
+          return;
+        }
+
+        // 2. Cek keaslian klik user (isTrusted) & jeda waktu manusiawi
+        const elapsed = Date.now() - pageLoadTime;
+        if ((evt && evt.isTrusted === false) || elapsed < 450) {
+          urlErrorText.textContent = 'Interaksi terlalu cepat. Silakan centang ulang kotak verifikasi.';
+          urlError.classList.remove('hidden');
+          return;
+        }
+
+        state.isVerifyingBot = true;
+        botCheckSvg.classList.add('hidden');
+        botSpinner.classList.remove('hidden');
+        botSubText.textContent = 'Memvalidasi sesi browser...';
+
+        setTimeout(() => {
+          state.isVerifyingBot = false;
+          state.isHumanVerified = true;
+          state.humanSignature = 'HUMAN_' + Math.random().toString(36).slice(2, 12).toUpperCase();
+          setBotVerifiedUI(true);
+          urlError.classList.add('hidden');
+          showToast('Verifikasi keamanan berhasil!', 'success');
+        }, 380);
+      }
+
+      function updateUrlIndicators() {
+        const val = urlInput.value.trim();
+        btnClearUrl.classList.toggle('hidden', val.length === 0);
+        urlError.classList.add('hidden');
+
+        const platform = detectPlatform(val);
+        if (platform) {
+          const cfg = PLATFORM_CONFIG[platform];
+          detectedPill.className = 'inline-flex items-center gap-1.5 px-3 py-0.5 border-2 border-black bg-black text-white font-manga-mono text-xs font-bold uppercase';
+          detectedText.textContent = `TERDETEKSI: ${cfg.name}`;
+        } else {
+          detectedPill.className = 'hidden';
+        }
+      }
+
+      // Ekstraktor 100% Client-Side Single-File (Kompatibel dengan WebView APK & Web Statis murni)
+      async function fetchWithTimeout(resource, options = {}, timeoutMs = 8000) {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await fetch(resource, { ...options, signal: controller.signal });
+          clearTimeout(id);
+          return response;
+        } catch (err) {
+          clearTimeout(id);
+          throw err;
+        }
+      }
+
+      const SERVER_KEY = 'skyzenhub_server_url_v1';
+      // Ganti default URL di bawah ini dengan alamat server hosting kamu setelah di-upload!
+      const DEFAULT_SERVER_URL = '';
+
+      function getServerBaseUrl() {
+        const saved = (localStorage.getItem(SERVER_KEY) || DEFAULT_SERVER_URL || '').trim();
+        return saved.replace(/\/$/, '');
+      }
+
+      async function fetchDirectStream(url, platform, fmt) {
+        const pLabel = PLATFORM_CONFIG[platform] ? PLATFORM_CONFIG[platform].name : platform;
+        loadingSubText.textContent = `SkyZenHub sedang mengubah Link (${pLabel}) Babu`;
+
+        const serverBase = getServerBaseUrl();
+
+        // 1. Jika URL Server API sudah diisi, gunakan server tersebut untuk TikTok, YouTube, & IG
+        if (serverBase) {
+          try {
+            const res = await fetchWithTimeout(`${serverBase}/api/extract`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ url, platform })
+            }, 25000);
+
+            const data = await res.json();
+            if (res.ok && data && data.downloadUrl) {
+              return {
+                title: data.title || `Video ${pLabel}`,
+                author: data.author || pLabel,
+                thumbnail: data.thumbnail || '',
+                downloadUrl: data.downloadUrl,
+                previewUrl: data.previewUrl || data.downloadUrl,
+                filename: data.filename || `SkyZenHub_${platform}.${fmt.ext}`,
+                streams: data.streams || {}
+              };
+            }
+            if (data && data.error) {
+              throw new Error(data.error);
+            }
+          } catch (err) {
+            if (platform !== 'tiktok') {
+              throw new Error(err.message || `Gagal terhubung ke Server API (${serverBase}). Pastikan server aktif.`);
+            }
+          }
+        } else if (platform === 'youtube' || platform === 'instagram') {
+          throw new Error(`Isi terlebih dahulu "ALAMAT SERVER API" di atas untuk menarik video ${pLabel}.`);
+        }
+
+        // 2. Fallback langsung tanpa server khusus TikTok (TikWM)
+        if (platform === 'tiktok') {
+          try {
+            const tikwmRes = await fetchWithTimeout(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`);
+            if (tikwmRes.ok) {
+              const json = await tikwmRes.json();
+              if (json && json.code === 0 && json.data) {
+                const d = json.data;
+                const hdUrl = d.hdplay || d.play || '';
+                const sdUrl = d.play || d.hdplay || '';
+                const mp3Url = d.music || sdUrl;
+                const baseName = `SkyZenHub_TT_${d.id || Date.now()}`;
+                if (hdUrl || sdUrl) {
+                  return {
+                    title: d.title || 'Video TikTok',
+                    author: d.author && d.author.unique_id ? `@${d.author.unique_id}` : '@tiktok_creator',
+                    thumbnail: d.cover || d.origin_cover || '',
+                    downloadUrl: hdUrl,
+                    previewUrl: sdUrl,
+                    filename: `${baseName}_HD.mp4`,
+                    streams: {
+                      'tt-no-wm': { downloadUrl: hdUrl, previewUrl: sdUrl, filename: `${baseName}_HD.mp4` },
+                      'tt-sd': { downloadUrl: sdUrl, previewUrl: sdUrl, filename: `${baseName}_SD.mp4` },
+                      'tt-mp3': { downloadUrl: mp3Url, previewUrl: '', filename: `${baseName}.mp3` }
+                    }
+                  };
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        throw new Error('Video tidak dapat ditarik. Periksa koneksi internet atau alamat Server API Anda.');
+      }
+
+      function renderResultCard(video, skipPlayerReload = false) {
+        const cfg = PLATFORM_CONFIG[video.platform];
+        const activeFmt = cfg.formats.find((f) => f.id === state.selectedFormatId) || cfg.formats[0];
+        const cachedStream = video.streams && video.streams[activeFmt.id];
+
+        const activeDownloadUrl = (cachedStream && cachedStream.downloadUrl) || video.downloadUrl;
+        const activePreviewUrl = cachedStream && typeof cachedStream.previewUrl === 'string'
+          ? cachedStream.previewUrl
+          : video.previewUrl;
+        const activeFilename = (cachedStream && cachedStream.filename) || video.filename || `SkyZenHub_${video.platform}.${activeFmt.ext}`;
+
+        video.downloadUrl = activeDownloadUrl;
+        video.previewUrl = activePreviewUrl;
+        video.filename = activeFilename;
+
+        if (!skipPlayerReload) {
+          resultVideoPlayer.pause();
+          resultVideoPlayer.removeAttribute('src');
+          resultVideoPlayer.load();
+
+          if (activePreviewUrl) {
+            resultVideoPlayer.src = activePreviewUrl;
+            if (video.thumbnail) {
+              resultVideoPlayer.poster = video.thumbnail;
+            }
+            resultVideoPlayer.classList.remove('hidden');
+            resultThumbFallback.classList.add('hidden');
+          } else {
+            resultVideoPlayer.classList.add('hidden');
+            resultThumbFallback.classList.remove('hidden');
+            if (video.thumbnail) {
+              resultThumbImg.src = video.thumbnail;
+              resultThumbImg.classList.remove('hidden');
+            } else {
+              resultThumbImg.classList.add('hidden');
+            }
+          }
+        }
+
+        resultQualityTag.textContent = activeFmt.quality;
+        resultPlatformBadge.textContent = cfg.name;
+        resultAuthor.textContent = video.author;
+        resultTitle.textContent = video.title;
+        resultSourceUrl.textContent = video.url;
+
+        btnStartDownload.disabled = false;
+
+        formatOptionsEl.innerHTML = '';
+        cfg.formats.forEach((fmt) => {
+          const selected = fmt.id === state.selectedFormatId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left p-2.5 border-2 border-black transition flex items-center justify-between gap-2 ${
+            selected
+              ? 'bg-black text-white shadow-[3px_3px_0px_#666]'
+              : 'bg-white text-black hover:bg-neutral-100'
+          }`;
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${fmt.label}</div>
+              <div class="font-manga-mono text-[11px] ${selected ? 'text-neutral-300' : 'text-neutral-600'}">${fmt.quality}</div>
+            </div>
+            <span class="font-manga-mono text-[11px] font-bold px-2 py-0.5 border border-current">${fmt.size}</span>
+          `;
+          // Pergantian resolusi 100% INSTAN dari cache tanpa memindai ulang!
+          btn.addEventListener('click', () => {
+            if (state.selectedFormatId === fmt.id) return;
+            const prevPreview = video.previewUrl;
+            state.selectedFormatId = fmt.id;
+            const nextStream = video.streams && video.streams[fmt.id];
+            const nextPreview = nextStream && typeof nextStream.previewUrl === 'string' ? nextStream.previewUrl : prevPreview;
+            const sameVideo = prevPreview && nextPreview && prevPreview === nextPreview;
+            renderResultCard(state.currentVideo, sameVideo);
+          });
+          formatOptionsEl.appendChild(btn);
+        });
+
+        downloadProgressWrap.classList.add('hidden');
+        btnDownloadLabel.textContent = `UNDUH (${activeFmt.quality})`;
+        resultCard.classList.remove('hidden');
+      }
+
+      async function processUrl(rawUrl) {
+        const url = rawUrl.trim();
+        if (!url) {
+          urlErrorText.textContent = 'Masukkan tautan TikTok, YouTube, atau IG terlebih dahulu!';
+          urlError.classList.remove('hidden');
+          return;
+        }
+        const platform = detectPlatform(url);
+        if (!platform) {
+          urlErrorText.textContent = 'Tautan tidak dikenali! Masukkan tautan video TikTok yang valid.';
+          urlError.classList.remove('hidden');
+          return;
+        }
+
+        if (honeypotInput.value.trim() !== '') {
+          urlErrorText.textContent = 'Akses ditolak oleh sistem keamanan.';
+          urlError.classList.remove('hidden');
+          return;
+        }
+        if (!state.isHumanVerified || !state.humanSignature) {
+          urlErrorText.textContent = 'Keamanan aktif: Silakan centang kotak "Saya bukan bot" terlebih dahulu!';
+          urlError.classList.remove('hidden');
+          return;
+        }
+
+        // Anti-spam cooldown 2 detik
+        const now = Date.now();
+        if (now - state.lastSubmitAt < 2000) {
+          urlErrorText.textContent = 'Tunggu sebentar sebelum memproses tautan berikutnya.';
+          urlError.classList.remove('hidden');
+          return;
+        }
+        state.lastSubmitAt = now;
+
+        urlError.classList.add('hidden');
+        resultCard.classList.add('hidden');
+        loadingSubText.textContent = `SkyZenHub sedang mengubah Link (${PLATFORM_CONFIG[platform].name}) Babu`;
+        loadingCard.classList.remove('hidden');
+
+        const cfg = PLATFORM_CONFIG[platform];
+        const defaultFmt = cfg.formats[0];
+        state.selectedFormatId = defaultFmt.id;
+
+        try {
+          const streamData = await fetchDirectStream(url, platform, defaultFmt);
+          loadingCard.classList.add('hidden');
+          state.currentVideo = {
+            id: 'vid_' + Date.now(),
+            platform,
+            url,
+            ...streamData
+          };
+          renderResultCard(state.currentVideo);
+        } catch (err) {
+          loadingCard.classList.add('hidden');
+          urlErrorText.textContent = err.message;
+          urlError.classList.remove('hidden');
+        }
+      }
+
+      const downloadPercentEl = document.getElementById('download-percent');
+      const downloadProgressBar = document.getElementById('download-progress-bar');
+
+      function triggerBrowserSave(blobOrUrl, filename, isBlob) {
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobOrUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          if (isBlob) URL.revokeObjectURL(blobOrUrl);
+        }, 4000);
+      }
+
+      async function handleDownloadClick() {
+        if (!state.currentVideo) return;
+        const cfg = PLATFORM_CONFIG[state.currentVideo.platform];
+        const fmt = cfg.formats.find((f) => f.id === state.selectedFormatId) || cfg.formats[0];
+        const downloadUrl = state.currentVideo.downloadUrl;
+        const filename = state.currentVideo.filename || `SkyZenHub_${state.currentVideo.platform}_${Date.now()}.${fmt.ext}`;
+
+        btnStartDownload.disabled = true;
+        btnDownloadLabel.textContent = 'MENGUNDUH BERKAS...';
+        downloadProgressWrap.classList.remove('hidden');
+        downloadStatusText.textContent = 'MENARIK DATA VIDEO LANGSUNG...';
+        if (downloadPercentEl) downloadPercentEl.textContent = '0%';
+        if (downloadProgressBar) downloadProgressBar.style.width = '5%';
+
+        let downloadedDirectly = false;
+
+        try {
+          const response = await fetch(downloadUrl);
+          if (response.ok && response.body) {
+            const contentLength = Number(response.headers.get('content-length') || 0);
+            const reader = response.body.getReader();
+            const chunks = [];
+            let received = 0;
+
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              chunks.push(value);
+              received += value.length;
+
+              if (contentLength > 0) {
+                const pct = Math.min(99, Math.round((received / contentLength) * 100));
+                if (downloadPercentEl) downloadPercentEl.textContent = pct + '%';
+                if (downloadProgressBar) downloadProgressBar.style.width = pct + '%';
+                downloadStatusText.textContent = `MENGUNDUH... ${(received / 1048576).toFixed(1)} MB`;
+              } else {
+                if (downloadPercentEl) downloadPercentEl.textContent = `${(received / 1048576).toFixed(1)} MB`;
+                if (downloadProgressBar) downloadProgressBar.style.width = '75%';
+                downloadStatusText.textContent = `MENGUNDUH STREAM... ${(received / 1048576).toFixed(1)} MB`;
+              }
+            }
+
+            const mimeType = fmt.ext === 'mp3' ? 'audio/mpeg' : 'video/mp4';
+            const blob = new Blob(chunks, { type: mimeType });
+            const blobUrl = URL.createObjectURL(blob);
+
+            if (downloadPercentEl) downloadPercentEl.textContent = '100%';
+            if (downloadProgressBar) downloadProgressBar.style.width = '100%';
+            downloadStatusText.textContent = 'SELESAI! MENYIMPAN KE PERANGKAT...';
+
+            triggerBrowserSave(blobUrl, filename, true);
+            downloadedDirectly = true;
+          }
+        } catch (_) {
+          // Jika CDN video memblokir fetch() karena kebijakan CORS, gunakan pemicu unduhan langsung tanpa pindah halaman
+        }
+
+        if (!downloadedDirectly) {
+          if (downloadPercentEl) downloadPercentEl.textContent = '100%';
+          if (downloadProgressBar) downloadProgressBar.style.width = '100%';
+          downloadStatusText.textContent = 'MEMICU UNDUHAN LANGSUNG...';
+          triggerBrowserSave(downloadUrl, filename, false);
+        }
+
+        const entry = {
+          id: Date.now(),
+          platform: state.currentVideo.platform,
+          title: state.currentVideo.title,
+          author: state.currentVideo.author,
+          url: state.currentVideo.url,
+          formatLabel: `${fmt.label} (${fmt.quality})`,
+          size: fmt.size,
+          timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        };
+        state.history.unshift(entry);
+        saveHistory();
+        updateHistoryBadge();
+        showToast(`Unduhan ${cfg.name} (${fmt.quality}) diproses langsung!`, 'success');
+
+        setTimeout(() => {
+          btnStartDownload.disabled = false;
+          btnDownloadLabel.textContent = `UNDUH (${fmt.quality})`;
+        }, 1200);
+      }
+
+      function updateHistoryBadge() {
+        historyBadge.textContent = String(state.history.length);
+      }
+
+      function renderHistory() {
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === state.historyFilter;
+          btn.className = active
+            ? 'filter-btn manga-btn px-4 py-1 text-lg bg-black text-white'
+            : 'filter-btn manga-btn px-4 py-1 text-lg bg-white text-black';
+        });
+
+
+
+        const items = state.historyFilter === 'all'
+          ? state.history
+          : state.history.filter((item) => item.platform === state.historyFilter);
+
+        if (items.length === 0) {
+          historyList.innerHTML = `
+            <div class="manga-panel screentone-bg p-10 text-center space-y-2">
+              <div class="inline-block bg-white border-2 border-black px-5 py-3">
+                <p class="font-manga-title text-2xl text-black">ARSIP MASIH KOSONG!</p>
+                <p class="text-xs font-bold text-neutral-700 mt-1">Belum ada video yang diunduh di browser ini.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        historyList.innerHTML = '';
+        items.forEach((item) => {
+          const cfg = PLATFORM_CONFIG[item.platform];
+          const card = document.createElement('div');
+          card.className = 'manga-panel bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          card.innerHTML = `
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-black text-white font-manga-mono text-[11px] font-bold uppercase">${cfg.name}</span>
+                <span class="font-manga-mono text-xs font-bold text-neutral-600">${item.timestamp}</span>
+                <span class="font-manga-mono text-xs font-bold text-black">· ${item.size}</span>
+              </div>
+              <h4 class="text-sm font-bold text-black truncate">${item.title}</h4>
+              <p class="font-manga-mono text-xs text-neutral-600 truncate">${item.formatLabel}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-reuse-url="${item.url}" class="reuse-btn manga-btn px-3 py-1 bg-white hover:bg-black hover:text-white text-black text-base">
+                BUKA ULANG
+              </button>
+              <button type="button" data-remove-id="${item.id}" class="remove-btn p-1.5 border-2 border-black bg-white hover:bg-black hover:text-white text-black transition" title="Hapus">
+                <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+              </button>
+            </div>
+          `;
+          historyList.appendChild(card);
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Event Listeners
+      btnNavDownloader.addEventListener('click', () => switchView('downloader'));
+      btnNavHistory.addEventListener('click', () => switchView('history'));
+      btnBotVerify.addEventListener('click', handleBotVerification);
+
+      urlInput.addEventListener('input', updateUrlIndicators);
+
+      btnClearUrl.addEventListener('click', () => {
+        urlInput.value = '';
+        updateUrlIndicators();
+        urlInput.focus();
+      });
+
+      btnPasteUrl.addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            urlInput.value = text;
+            updateUrlIndicators();
+            showToast('Link ditempel dari clipboard.', 'info');
+          } else {
+            showToast('Clipboard kosong.', 'error');
+          }
+        } catch (e) {
+          showToast('Izin clipboard diblokir browser. Tempel manual.', 'error');
+        }
+      });
+
+      urlForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        processUrl(urlInput.value);
+      });
+
+      btnStartDownload.addEventListener('click', handleDownloadClick);
+
+      btnClearHistory.addEventListener('click', () => {
+        if (state.history.length === 0) return;
+        state.history = [];
+        saveHistory();
+        updateHistoryBadge();
+        renderHistory();
+        showToast('Seluruh arsip unduhan dihapus.', 'info');
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.historyFilter = btn.getAttribute('data-filter');
+          renderHistory();
+        });
+      });
+
+      historyList.addEventListener('click', (e) => {
+        const reuseBtn = e.target.closest('.reuse-btn');
+        if (reuseBtn) {
+          const url = reuseBtn.getAttribute('data-reuse-url');
+          switchView('downloader');
+          urlInput.value = url;
+          updateUrlIndicators();
+          processUrl(url);
+          return;
+        }
+        const removeBtn = e.target.closest('.remove-btn');
+        if (removeBtn) {
+          const id = Number(removeBtn.getAttribute('data-remove-id'));
+          state.history = state.history.filter((item) => item.id !== id);
+          saveHistory();
+          updateHistoryBadge();
+          renderHistory();
+        }
+      });
+
+      // Server API Input Init
+      const serverApiInput = document.getElementById('server-api-input');
+      const btnSaveServer = document.getElementById('btn-save-server');
+      const serverStatusBadge = document.getElementById('server-status-badge');
+
+      function refreshServerBadge() {
+        const current = getServerBaseUrl();
+        serverApiInput.value = current;
+        serverStatusBadge.textContent = current ? 'TERHUBUNG' : 'BELUM DIISI';
+      }
+
+      btnSaveServer.addEventListener('click', () => {
+        const val = serverApiInput.value.trim().replace(/\/$/, '');
+        localStorage.setItem(SERVER_KEY, val);
+        refreshServerBadge();
+        showToast(val ? 'Alamat Server API disimpan!' : 'Alamat Server API dikosongkan.', 'success');
+      });
+
+      // Init
+      refreshServerBadge();
+      updateHistoryBadge();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
