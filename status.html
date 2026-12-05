@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKYZENHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fcfbf7;
+      background-image:
+        radial-gradient(rgba(10, 10, 10, 0.16) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(10, 10, 10, 0.08) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .manga-frame {
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 12px,
+          rgba(10, 10, 10, 0.045) 12px,
+          rgba(10, 10, 10, 0.045) 14px
+        ),
+        #ffffff;
+      border: 4px solid #0a0a0a;
+      box-shadow: 8px 8px 0px #0a0a0a;
+      padding: 40px 56px;
+      text-align: center;
+      position: relative;
+    }
+    h1 {
+      font-family: 'Bangers', Impact, sans-serif;
+      font-size: clamp(3.5rem, 11vw, 6.5rem);
+      letter-spacing: 0.08em;
+      color: #0a0a0a;
+      line-height: 1;
+      text-shadow:
+        3px 3px 0px #ffffff,
+        5px 5px 0px #0a0a0a;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="manga-frame">
+    <h1>SKYZENHUB</h1>
+  </div>
+</body>
+</html>
